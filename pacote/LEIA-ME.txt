@@ -1,0 +1,105 @@
+================================================================
+  PAPELARIA MARWAN - SISTEMA DA LOJA
+  Guia de instalacao e uso diario
+================================================================
+
+O QUE VEIO NO PACOTE
+--------------------
+  instalar.bat ............ prepara o computador (uma vez so)
+  iniciar-papelaria.bat ... liga o sistema (uso diario)
+  iniciar-autoatendimento.bat ... abre o quiosque do cliente
+  LEIA-ME.txt ............. este arquivo
+  server/, dist/, runtime/, node_modules/, certs/ ... partes
+                          internas do sistema (nao mexer)
+
+ANTES DE COMECAR (requisitos)
+-----------------------------
+  1. Windows 10 ou 11
+  2. Google Chrome instalado (google.com/chrome)
+  3. Impressora da loja instalada no Windows e definida como
+     PADRAO (Configuracoes do Windows > Impressoras)
+  4. Este computador ligado na mesma rede (wifi ou cabo) dos
+     outros aparelhos da loja
+
+PASSO 1 - INSTALACAO (fazer uma unica vez)
+------------------------------------------
+  De um duplo clique em:  instalar.bat
+
+  O Windows vai pedir permissao de administrador: clique em Sim.
+  Se perguntar sobre instalar certificado, confirme.
+  No final, um atalho "Iniciar Papelaria Marwan" aparece na
+  area de trabalho.
+
+PASSO 2 - CRIAR O PRIMEIRO USUARIO (fazer uma unica vez)
+--------------------------------------------------------
+  1. Duplo clique no atalho "Iniciar Papelaria Marwan"
+  2. Abra o Google Chrome em:  https://localhost:5173
+  3. A tela vai oferecer a criacao do primeiro usuario.
+     Esse usuario e o ADMINISTRADOR (dono da loja).
+  4. Anote o codigo de recuperacao que aparece e guarde
+     em papel, fora do computador.
+  5. Escaneie o codigo de barras/quadrado com o aplicativo
+     de autenticacao do celular (Google Authenticator,
+     Microsoft Authenticator ou similar) e confirme com o
+     codigo de 6 numeros.
+
+PASSO 3 - USO DIARIO
+--------------------
+  Manha:   duplo clique em "Iniciar Papelaria Marwan"
+           (o backup do dia e feito automaticamente)
+  Caixa:   Chrome em https://localhost:5173
+  Noite:   feche a janela preta do sistema
+
+  Quiosque de autoatendimento (computador do cliente):
+  duplo clique em iniciar-autoatendimento.bat
+  - O cliente fica preso na tela de autoatendimento
+  - PARA SAIR: aperte juntas  Ctrl + Alt + Shift + K
+  - Anote essa combinacao em algum lugar do balcao!
+
+OUTROS APARELHOS DA LOJA (celular, segundo computador)
+------------------------------------------------------
+  1. Descubra o endereco do computador principal na rede:
+     abra o Prompt de Comando e digite  ipconfig
+     (procure "Endereco IPv4", exemplo: 192.168.0.10)
+  2. No outro aparelho, abra o Chrome em:
+       https://ENDERECO:5173/certificado-papelaria.crt
+     baixe e instale o certificado (no Windows: duplo clique,
+     "Instalar certificado", "Maquina local", "Autoridades de
+     certificacao raiz confiaveis"; no Android: instalar como
+     certificado de CA nas configuracoes de seguranca)
+  3. Depois acesse normalmente:  https://ENDERECO:5173
+
+SE O ENDERECO DE REDE MUDAR
+---------------------------
+  Se um dia os outros aparelhos pararem de acessar com aviso
+  de certificado, rode o instalar.bat de novo. Ele gera um
+  certificado novo com o endereco atual. Nao perde nenhum dado.
+
+BACKUP
+------
+  Automatico: toda vez que o sistema liga, uma copia e salva
+  no OneDrive ou Google Drive deste computador (se instalado),
+  na pasta "Backups Papelaria Marwan". Sao guardadas as 30
+  copias mais recentes.
+
+PROBLEMAS COMUNS
+----------------
+  "O sistema parou / nao abre no Chrome"
+    Veja se a janela preta do sistema esta aberta. Se fechou,
+    abra de novo pelo atalho e anote o erro que aparecer.
+
+  "A impressao nao sai"
+    Verifique se a impressora esta ligada, com papel, e se e a
+    impressora PADRAO do Windows. O sistema imprime sempre na
+    impressora padrao.
+
+  "Esqueci a senha / o celular do autenticador"
+    Na tela de login use "Esqueci a senha" com o codigo de
+    recuperacao, ou peca a outro administrador para redefinir
+    na tela Usuarios.
+
+  Nada funciona: reinicie o computador e abra o atalho de novo.
+
+================================================================
+  Suporte: entre em contato com quem entregou este sistema.
+================================================================

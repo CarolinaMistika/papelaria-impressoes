@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+/* Tema claro fixo: o sistema é usado em balcão, com necessidade de alto contraste. */
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  color: #1f2937;
+  background-color: #f9fafb;
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+/* Foco sempre visível para navegação por teclado */
+:focus-visible {
+  outline: 3px solid var(--color-blue-600, #2563eb);
+  outline-offset: 2px;
+}
+
+/* Impressão do recibo: mostra somente a área do recibo */
+@media print {
+  body {
+    background: white;
+  }
+  .print\:hidden {
+    display: none !important;
+  }
+}
+
+/* Páginas de impressão de imagens e PDFs: uma imagem por folha */
+.pagina-impressao {
+  break-after: page;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+.pagina-impressao:last-child {
+  break-after: auto;
+}
+.pagina-impressao img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+@media print {
+  .pagina-impressao {
+    height: auto;
+    min-height: 90vh;
+  }
+}

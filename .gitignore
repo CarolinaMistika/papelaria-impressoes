@@ -1,0 +1,13 @@
+node_modules/
+dist/
+backups/
+*.local
+server/data/
+
+# Chaves privadas do HTTPS local (nunca versionar)
+certs/
+public/certificado-papelaria.crt
+
+# Artefatos do pacote de entrega (grandes demais para o git)
+pacote-cache/
+distribuicao/
